@@ -14,6 +14,7 @@ from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import URL
 
+
 class Settings(BaseSettings):
 	# Application
 	app_name: str = "Data Quality Monitor API"

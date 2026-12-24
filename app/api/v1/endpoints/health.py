@@ -5,7 +5,7 @@ router = APIRouter()
 
 @router.get("/health", tags=["Health"])
 def health_check():
-    return {
-        "status": "healthy",
-        "application": "Data Quality Monitor API"
-    }
+	return {
+		"status": "healthy",
+		"application": "Data Quality Monitor API"
+	}
