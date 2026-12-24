@@ -15,3 +15,4 @@ def test_dataset_table_columns():
     assert "row_count" in columns
     assert "column_count" in columns
     assert "created_at" in columns
+    assert "storage_path" in columns

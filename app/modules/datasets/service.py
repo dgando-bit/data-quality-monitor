@@ -12,12 +12,14 @@ class DatasetService:
         db: Session,
         filename: str,
         file_size_bytes: int,
+        storage_path: str,
         row_count: int | None = None,
         column_count: int | None = None,
     ) -> Dataset:
         dataset = Dataset(
             filename=filename,
             file_size_bytes=file_size_bytes,
+            storage_path=storage_path,
             row_count=row_count,
             column_count=column_count,
         )

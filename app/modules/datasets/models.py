@@ -47,3 +47,8 @@ class Dataset(Base):
 		server_default=func.now(),
 		nullable=False,
 	)
+
+	storage_path: Mapped[str] = mapped_column(
+	    String(500),
+	    nullable=False,
+	)

@@ -19,6 +19,7 @@ def test_dataset_service_operations():
             db,
             filename="sales_test.csv",
             file_size_bytes=4096,
+            storage_path="storage/datasets/sales_test.csv",
             row_count=200,
             column_count=8,
         )

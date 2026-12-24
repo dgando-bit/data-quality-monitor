@@ -51,11 +51,13 @@ def test_list_datasets(client_with_db):
 
 # Test the get dataset endpoint
 def test_get_dataset(client_with_db, db_session):
+    dataset_id = uuid.uuid4()
     dataset = Dataset(
         filename="integration_test.csv",
         file_size_bytes=2048,
         row_count=100,
         column_count=5,
+        storage_path=f"storage/datasets/{dataset_id}.csv",
     )
 
     db_session.add(dataset)
@@ -99,6 +101,7 @@ def test_list_datasets_pagination(client_with_db, db_session):
             file_size_bytes=1024,
             row_count=100,
             column_count=5,
+            storage_path=f"storage/datasets/pagination_test_{i}.csv",
         )
         for i in range(3)
     ]

@@ -11,5 +11,6 @@ class DatasetResponse(BaseModel):
 	row_count: int | None
 	column_count: int | None
 	created_at: datetime
+	storage_path: str
 
 	model_config = ConfigDict(from_attributes=True)
