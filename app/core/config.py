@@ -13,12 +13,14 @@
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import URL
+from pathlib import Path
 
 
 class Settings(BaseSettings):
 	# Application
 	app_name: str = "Data Quality Monitor API"
 	app_env: str = "development"
+	storage_root: Path = Path("storage/datasets")
 	app_debug: bool = True
 
 	# PostgreSQL

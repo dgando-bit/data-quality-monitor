@@ -22,3 +22,6 @@ htmlcov/
 .coverage
 
 notes.md
+
+# Uploaded datasets
+storage/
