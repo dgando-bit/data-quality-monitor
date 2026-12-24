@@ -20,3 +20,5 @@ venv/
 # Coverage
 htmlcov/
 .coverage
+
+notes.md
