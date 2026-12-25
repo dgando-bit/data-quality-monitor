@@ -1,12 +1,18 @@
 from typing import Any
+from uuid import UUID
+from sqlalchemy.orm import Session
 
 import pandas as pd
+
+from app.modules.profiling.exceptions import DatasetProfileNotFoundError
+from app.modules.profiling.models import DatasetProfile
+from app.modules.profiling.repository import ProfilingRepository
 
 
 class DataProfiler:
 
 	@staticmethod
-	def profile(df: pd.DataFrame) -> dict:
+	def profile(df: pd.DataFrame) -> dict[str, Any]:
 		columns = {}
 
 		for col in df.columns:
@@ -47,3 +53,19 @@ class DataProfiler:
 			"total_cells": int(df.size),
 			"columns": columns,
 		}
+
+
+class ProfilingService:
+
+	@staticmethod
+	def get_profile(db: Session, dataset_id: UUID) -> DatasetProfile:
+		dataset_profile = ProfilingRepository.get_by_dataset_id(
+			db, dataset_id
+		)
+
+		if dataset_profile is None:
+			raise DatasetProfileNotFoundError(
+				f"No profile found for dataset_id={dataset_id}"
+			)
+
+		return dataset_profile

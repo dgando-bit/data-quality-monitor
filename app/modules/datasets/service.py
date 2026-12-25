@@ -10,6 +10,10 @@ from app.modules.datasets.repository import DatasetRepository
 from app.modules.datasets.storage import DatasetStorage
 from io import BytesIO
 
+from app.modules.profiling.repository import ProfilingRepository
+from app.modules.profiling.service import DataProfiler
+from app.modules.profiling.models import DatasetProfile
+
 
 class DatasetService:
 
@@ -71,16 +75,22 @@ class DatasetService:
 			content: bytes,
 			file_size_bytes: int,
 	) -> Dataset:
+
 		dataset_id = uuid.uuid4()
 
-		storage = DatasetStorage(settings.storage_root)
-		file_path = storage.save(dataset_id, content)
-
+		# Lecture et analyse du CSV
 		df = pd.read_csv(BytesIO(content))
 
 		row_count = len(df)
 		column_count = len(df.columns)
 
+		profile_data = DataProfiler.profile(df)
+
+		# Stockage physique du fichier
+		storage = DatasetStorage(settings.storage_root)
+		file_path = storage.save(dataset_id, content)
+
+		# Création du dataset
 		dataset = Dataset(
 			id=dataset_id,
 			filename=filename,
@@ -90,11 +100,21 @@ class DatasetService:
 			storage_path=str(file_path),
 		)
 
+		# Création du profil associé
+		dataset_profile = DatasetProfile(
+			dataset_id=dataset_id,
+			profile_data=profile_data,
+		)
+
 		try:
-			created_dataset = DatasetRepository.create(db, dataset)
+			DatasetRepository.create(db, dataset)
+
+			ProfilingRepository.create(db, dataset_profile)
+
 			db.commit()
-			db.refresh(created_dataset)
-			return created_dataset
+			db.refresh(dataset)
+
+			return dataset
 
 		except Exception:
 			db.rollback()
