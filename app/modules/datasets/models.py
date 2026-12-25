@@ -1,14 +1,16 @@
 import uuid
+from typing import TYPE_CHECKING
 
 from datetime import datetime
 from sqlalchemy import BigInteger, DateTime, Integer, String, Uuid, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base
-from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from app.modules.profiling.models import DatasetProfile
+	from app.modules.profiling.models import DatasetProfile
+	from app.modules.quality.models import QualityReport
+
 
 class Dataset(Base):
 	__tablename__ = "datasets"
@@ -52,12 +54,17 @@ class Dataset(Base):
 	)
 
 	storage_path: Mapped[str] = mapped_column(
-	    String(500),
-	    nullable=False,
+		String(500),
+		nullable=False,
 	)
 
 	profile: Mapped["DatasetProfile"] = relationship(
-	    back_populates="dataset",
-	    uselist=False,
-	    cascade="all, delete-orphan",
+		back_populates="dataset",
+		uselist=False,
+		cascade="all, delete-orphan",
+	)
+
+	quality_reports: Mapped[list["QualityReport"]] = relationship(
+		back_populates="dataset",
+		cascade="all, delete-orphan",
 	)

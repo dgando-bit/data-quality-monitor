@@ -8,6 +8,7 @@ from app.core.config import settings
 from app.core.database import Base
 from app.modules.datasets.models import Dataset
 from app.modules.profiling.models import DatasetProfile
+from app.modules.quality.models import QualityReport
 
 # Alembic Config object
 config = context.config
