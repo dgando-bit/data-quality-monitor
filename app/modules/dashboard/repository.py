@@ -37,3 +37,20 @@ class DashboardRepository:
         )
 
         return list(db.scalars(statement).all())
+
+    @staticmethod
+    def get_recent_quality_reports(db: Session, limit: int = 10):
+        statement = (
+            select(
+                QualityReport.id,
+                QualityReport.dataset_id,
+                Dataset.filename.label("dataset_filename"),
+                QualityReport.quality_score,
+                QualityReport.created_at,
+            )
+            .join(Dataset, QualityReport.dataset_id == Dataset.id)
+            .order_by(QualityReport.created_at.desc())
+            .limit(limit)
+        )
+
+        return db.execute(statement).mappings().all()
