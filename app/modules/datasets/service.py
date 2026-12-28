@@ -4,6 +4,7 @@ import pandas as pd
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
+from app.core.csv_reader import read_csv
 from app.modules.datasets.exceptions import DatasetNotFoundError
 from app.modules.datasets.models import Dataset
 from app.modules.datasets.repository import DatasetRepository
@@ -79,7 +80,7 @@ class DatasetService:
 		dataset_id = uuid.uuid4()
 
 		# Lecture et analyse du CSV
-		df = pd.read_csv(BytesIO(content))
+		df = read_csv(BytesIO(content))
 
 		row_count = len(df)
 		column_count = len(df.columns)

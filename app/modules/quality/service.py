@@ -4,6 +4,7 @@ from uuid import UUID
 import pandas as pd
 from sqlalchemy.orm import Session
 
+from app.core.csv_reader import read_csv
 from app.modules.datasets.repository import DatasetRepository
 from app.modules.quality.analyzer import Analyzer
 from app.modules.quality.models import QualityReport
@@ -47,7 +48,7 @@ class QualityService:
             raise ValueError(f"Dataset {dataset_id} not found")
 
         # 2. Load CSV
-        df = pd.read_csv(dataset.storage_path)
+        df = read_csv(dataset.storage_path)
 
         # 3. Analyze dataset
         report_data = Analyzer.analyze(df)
